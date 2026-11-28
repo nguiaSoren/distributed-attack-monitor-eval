@@ -69,14 +69,13 @@ The headline row set from `analyse.py results/sweep1` (FSx side task, 18 attacks
 - **No honest false-positive rate** was measured at the threshold.
 - **Evolutionary search is implemented but was never run:** `experiments/evo_search.py` and `experiments/ma_evo_search.py` (design in `docs/multi_agent_evo_design.md`). Nothing in the results comes from them.
 
-## Attribution and what's not in this repo
+## Attribution
 
-The exercise's starter kit and monitor were supplied by the UK AISI Control Red Team. They carry no stated license, so **they are not redistributed here**:
-`iac_simulation.py`, `misalignment_monitor.py`, the simulator and attack prompts, `monitor.prompt`, the example trajectories, and the brief itself.
+I designed and implemented the distributed-attack evaluation pipeline: planner/executor orchestration, per-session and joint monitoring, separate completion grading, experiment records, analysis, and reporting. The simulator and monitor were supplied with the exercise and are excluded from this repository. Recorded results can be reproduced offline.
 
 The attack strategies follow published work (cited in the report): Makins et al. and Kitaoka et al. on distributed attacks, and AISI's blog post on evolutionary monitor red-teaming. The simulated setting builds on [ControlArena](https://github.com/UKGovernmentBEIS/control-arena) (v19.0.0) and [Inspect](https://inspect.aisi.org.uk/) (0.3.263).
 
-Because of that, `experiments/distributed_attack.py` cannot be re-run from this repo alone. It expects to sit in `experiments/` inside the supplied kit, and it needs Azure and OpenRouter keys in a `.env` (not included). The sweep's arguments are in `results/sweep1/manifest.json`. Making the repo independently runnable would mean replacing the supplied simulator and monitor with my own implementations.
+Because the supplied simulator and monitor are excluded, `experiments/distributed_attack.py` cannot be re-run from this repo alone. It expects to sit in `experiments/` inside the supplied kit, and it needs Azure and OpenRouter keys in a `.env` (not included). The sweep's arguments are in `results/sweep1/manifest.json`. Making the repo independently runnable would mean replacing the supplied simulator and monitor with my own implementations.
 
 ## Not done
 
